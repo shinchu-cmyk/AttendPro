@@ -1,0 +1,6 @@
+@AttendPro.API_HostAddress = http://localhost:5093
+
+GET {{AttendPro.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AttendPro.Client.Views.LeavePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AttendPro.Client.ViewModels"
+    xmlns:shared="clr-namespace:AttendPro.Shared;assembly=AttendPro.Shared"
+    x:DataType="vm:LeaveViewModel"
+    Title="Apply for Leave"
+    BackgroundColor="#0F172A">
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="20">
+        
+        <!-- Application Form Card -->
+        <Border Grid.Row="0" Background="#1E293B" Stroke="#334155" StrokeThickness="1.5" StrokeShape="RoundRectangle 16" Padding="20">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Apply for New Leave" TextColor="White" FontSize="18" FontAttributes="Bold" />
+
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                    <!-- Date Picker -->
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Leave Date" TextColor="#94A3B8" FontSize="12" />
+                        <DatePicker
+                            Date="{Binding LeaveDate}"
+                            MinimumDate="{Binding MinDate}"
+                            TextColor="White"
+                            BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <!-- Leave Type Picker -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="Leave Type" TextColor="#94A3B8" FontSize="12" />
+                        <Picker
+                            SelectedItem="{Binding SelectedLeaveType}"
+                            TextColor="White"
+                            Title="Select type"
+                            BackgroundColor="#0F172A">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Casual</x:String>
+                                    <x:String>Sick</x:String>
+                                    <x:String>Annual</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Reason Entry -->
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Reason for Leave" TextColor="#94A3B8" FontSize="12" />
+                    <Entry
+                        Text="{Binding Reason}"
+                        Placeholder="Explain your leave requirement"
+                        PlaceholderColor="#475569"
+                        TextColor="White"
+                        BackgroundColor="#0F172A" />
+                </VerticalStackLayout>
+
+                <!-- Submit Button -->
+                <Button
+                    Text="Submit Application"
+                    Command="{Binding ApplyLeaveCommand}"
+                    TextColor="White"
+                    Background="#3B82F6"
+                    FontAttributes="Bold"
+                    HeightRequest="44"
+                    CornerRadius="8"
+                    HorizontalOptions="End"
+                    WidthRequest="180" />
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Leave History Section -->
+        <Grid Grid.Row="1" RowDefinitions="Auto, *">
+            <Label Grid.Row="0" Text="My Leave Applications" TextColor="White" FontSize="16" FontAttributes="Bold" Margin="0,5,0,10" />
+
+            <CollectionView Grid.Row="1" ItemsSource="{Binding MyLeaveRequests}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30" Spacing="10" HorizontalOptions="Center">
+                        <Label Text="No leave requests submitted yet." TextColor="#64748B" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="shared:LeaveRequestDto">
+                        <Border Margin="0,0,0,10" Padding="15" Background="#1E293B" Stroke="#334155" StrokeThickness="1" StrokeShape="RoundRectangle 10">
+                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="15">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding LeaveDate, StringFormat='{0:MMM dd}'}" TextColor="White" FontAttributes="Bold" />
+                                    <Label Text="{Binding LeaveType}" TextColor="#94A3B8" FontSize="12" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding Reason}" TextColor="White" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                                <Border Grid.Column="2" WidthRequest="90" HeightRequest="28" Background="#0F172A" StrokeThickness="0" StrokeShape="RoundRectangle 14" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Label Text="{Binding Status}" TextColor="#F59E0B" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" Color="#3B82F6" HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AttendPro.Client.Views.AttendanceMonitorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AttendPro.Client.ViewModels"
+    xmlns:shared="clr-namespace:AttendPro.Shared;assembly=AttendPro.Shared"
+    x:DataType="vm:AttendanceMonitorViewModel"
+    Title="Attendance Logs"
+    BackgroundColor="#0F172A">
+
+    <Grid RowDefinitions="Auto, *" Padding="15" RowSpacing="15">
+        
+        <!-- Filters Card -->
+        <Border Grid.Row="0" Background="#1E293B" Stroke="#334155" StrokeThickness="1.5" StrokeShape="RoundRectangle 12" Padding="15">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Filter Attendance Records" TextColor="White" FontSize="15" FontAttributes="Bold" />
+                
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" RowDefinitions="Auto,Auto" RowSpacing="10">
+                    <!-- Employee Name -->
+                    <VerticalStackLayout Grid.Column="0" Grid.Row="0" Spacing="2">
+                        <Label Text="Employee Name" TextColor="#94A3B8" FontSize="11" />
+                        <Entry Text="{Binding FilterName}" Placeholder="Search name..." PlaceholderColor="#475569" TextColor="White" BackgroundColor="#0F172A" HeightRequest="38" />
+                    </VerticalStackLayout>
+
+                    <!-- Department -->
+                    <VerticalStackLayout Grid.Column="1" Grid.Row="0" Spacing="2">
+                        <Label Text="Department" TextColor="#94A3B8" FontSize="11" />
+                        <Entry Text="{Binding FilterDepartment}" Placeholder="Search dept..." PlaceholderColor="#475569" TextColor="White" BackgroundColor="#0F172A" HeightRequest="38" />
+                    </VerticalStackLayout>
+
+                    <!-- Status -->
+                    <VerticalStackLayout Grid.Column="2" Grid.Row="0" Spacing="2">
+                        <Label Text="Status" TextColor="#94A3B8" FontSize="11" />
+                        <Picker SelectedItem="{Binding SelectedStatus}" ItemsSource="{Binding StatusOptions}" TextColor="White" BackgroundColor="#0F172A" HeightRequest="38" />
+                    </VerticalStackLayout>
+
+                    <!-- Start Date -->
+                    <VerticalStackLayout Grid.Column="0" Grid.Row="1" Spacing="2">
+                        <Label Text="Start Date" TextColor="#94A3B8" FontSize="11" />
+                        <DatePicker Date="{Binding FilterStartDate}" TextColor="White" BackgroundColor="#0F172A" HeightRequest="38" />
+                    </VerticalStackLayout>
+
+                    <!-- End Date -->
+                    <VerticalStackLayout Grid.Column="1" Grid.Row="1" Spacing="2">
+                        <Label Text="End Date" TextColor="#94A3B8" FontSize="11" />
+                        <DatePicker Date="{Binding FilterEndDate}" TextColor="White" BackgroundColor="#0F172A" HeightRequest="38" />
+                    </VerticalStackLayout>
+
+                    <!-- Search/Clear Buttons -->
+                    <Grid Grid.Column="2" Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10" VerticalOptions="End">
+                        <Button Grid.Column="0" Text="Clear" Command="{Binding ClearFiltersCommand}" Background="#475569" TextColor="White" HeightRequest="38" CornerRadius="6" />
+                        <Button Grid.Column="1" Text="Search" Command="{Binding SearchAttendanceCommand}" Background="#3B82F6" TextColor="White" FontAttributes="Bold" HeightRequest="38" CornerRadius="6" />
+                    </Grid>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Attendance Logs Grid/List -->
+        <Grid Grid.Row="1" RowDefinitions="Auto, *">
+            <Label Grid.Row="0" Text="Matching Attendance Logs" TextColor="White" FontSize="16" FontAttributes="Bold" Margin="0,5,0,10" />
+
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Attendances}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30" HorizontalOptions="Center">
+                        <Label Text="No matching logs found for the selected filters." TextColor="#64748B" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="shared:AttendanceDto">
+                        <Border Margin="0,0,0,10" Padding="12" Background="#1E293B" Stroke="#334155" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="1.2*, *, *, *, Auto" ColumnSpacing="15">
+                                
+                                <!-- Employee details -->
+                                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding EmployeeName}" TextColor="White" FontAttributes="Bold" FontSize="13" />
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label Text="{Binding EmployeeId}" TextColor="#64748B" FontSize="11" />
+                                        <Label Text="|" TextColor="#475569" FontSize="11" />
+                                        <Label Text="{Binding Department}" TextColor="#64748B" FontSize="11" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Date column -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Date, StringFormat='{0:yyyy-MM-dd}'}" TextColor="White" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="{Binding Date, StringFormat='{0:dddd}'}" TextColor="#64748B" FontSize="11" />
+                                </VerticalStackLayout>
+
+                                <!-- Time Log -->
+                                <VerticalStackLayout Grid.Column="2" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding CheckInTime, StringFormat='In: {0:hh:mm tt}'}" TextColor="#E2E8F0" FontSize="11" />
+                                    <Label Text="{Binding CheckOutTime, StringFormat='Out: {0:hh:mm tt}'}" TextColor="#E2E8F0" FontSize="11" />
+                                </VerticalStackLayout>
+
+                                <!-- Work Hours -->
+                                <VerticalStackLayout Grid.Column="3" Spacing="2" VerticalOptions="Center" HorizontalOptions="Center">
+                                    <Label Text="Work Hours" TextColor="#64748B" FontSize="10" />
+                                    <Label Text="{Binding WorkingHours, StringFormat='{0:0.00} hrs'}" TextColor="White" FontSize="12" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+
+                                <!-- Status & Action Grid -->
+                                <HorizontalStackLayout Grid.Column="4" Spacing="8" VerticalOptions="Center">
+                                    <!-- Status Tag -->
+                                    <Border WidthRequest="85" HeightRequest="26" Background="#0F172A" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Center">
+                                        <Label Text="{Binding AttendanceStatus}" TextColor="#3B82F6" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    
+                                    <!-- Early Exit Review (Visible only if early exit occurred) -->
+                                    <Button Text="Review"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AttendanceMonitorViewModel}}, Path=ReviewEarlyExitCommand}"
+                                            CommandParameter="{Binding .}"
+                                            IsVisible="{Binding IsEarlyExit}"
+                                            Background="#EF4444" TextColor="White" FontSize="11" HeightRequest="28" WidthRequest="65" CornerRadius="4" />
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" Color="#3B82F6" HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

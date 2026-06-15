@@ -1,0 +1,34 @@
+# Build output
+bin/
+obj/
+Debug/
+Release/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET / MAUI
+*.nupkg
+*.snupkg
+*.apk
+*.aab
+*.ipa
+*.appx
+*.msix
+*.msixbundle
+
+# Local databases and generated files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Codex/generated scratch folders
+.codex-build/
+codex-*/
+codex-*.tmp

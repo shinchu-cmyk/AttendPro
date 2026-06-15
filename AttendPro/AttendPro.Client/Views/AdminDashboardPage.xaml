@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AttendPro.Client.Views.AdminDashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AttendPro.Client.ViewModels"
+    xmlns:shared="clr-namespace:AttendPro.Shared;assembly=AttendPro.Shared"
+    x:DataType="vm:AdminDashboardViewModel"
+    Title="Admin Dashboard"
+    BackgroundColor="#0F172A">
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="20">
+        
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" BackgroundColor="#1E293B" Padding="15" ColumnSpacing="10" VerticalOptions="Start">
+            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                <Label Text="AttendPro Management System" TextColor="White" FontSize="20" FontAttributes="Bold" />
+                <Label Text="Role: System HR Administrator" TextColor="#10B981" FontSize="13" FontAttributes="Bold" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="Sign Out" Command="{Binding LogoutCommand}" Background="#EF4444" TextColor="White" HeightRequest="36" CornerRadius="6" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Main Body -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20">
+
+                <!-- Stats Grid -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15" HeightRequest="110">
+                    
+                    <!-- Present Card -->
+                    <Border Grid.Column="0" Background="#1E293B" Stroke="#334155" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15">
+                        <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                            <Label Text="Present Today" TextColor="#94A3B8" FontSize="12" />
+                            <Label Text="{Binding PresentEmployees, StringFormat='{0} Employees'}" TextColor="#10B981" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding TotalEmployees, StringFormat='Out of {0} Active'}" TextColor="#64748B" FontSize="11" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Pending Leaves Card -->
+                    <Border Grid.Column="1" Background="#1E293B" Stroke="#334155" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15">
+                        <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                            <Label Text="Pending Leaves" TextColor="#94A3B8" FontSize="12" />
+                            <Label Text="{Binding PendingLeaveRequests, StringFormat='{0} Requests'}" TextColor="#F59E0B" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="Requires review action" TextColor="#64748B" FontSize="11" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Flagged Cards (Late/Early) -->
+                    <Border Grid.Column="2" Background="#1E293B" Stroke="#334155" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15">
+                        <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                            <Label Text="Late / Early Exits Today" TextColor="#94A3B8" FontSize="12" />
+                            <HorizontalStackLayout Spacing="5">
+                                <Label Text="{Binding LateEntriesToday, StringFormat='{0} Late'}" TextColor="#EF4444" FontSize="15" FontAttributes="Bold" />
+                                <Label Text="|" TextColor="#475569" FontSize="15" />
+                                <Label Text="{Binding EarlyExitsToday, StringFormat='{0} Early'}" TextColor="#3B82F6" FontSize="15" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+                            <Label Text="Automatically flagged by system" TextColor="#64748B" FontSize="11" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Pending Leave Review Section -->
+                <Label Text="Pending Leave Requests Review" TextColor="White" FontSize="16" FontAttributes="Bold" Margin="0,10,0,0" />
+                
+                <CollectionView ItemsSource="{Binding PendingLeaves}" HeightRequest="200">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="20" HorizontalOptions="Center">
+                            <Label Text="No pending leave requests to review." TextColor="#64748B" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="shared:LeaveRequestDto">
+                            <Border Margin="0,0,0,8" Padding="12" Background="#1E293B" Stroke="#334155" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                                <Grid ColumnDefinitions="*, *, Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding EmployeeName}" TextColor="White" FontAttributes="Bold" FontSize="13" />
+                                        <Label Text="{Binding LeaveDate, StringFormat='Date: {0:yyyy-MM-dd}'}" TextColor="#94A3B8" FontSize="12" />
+                                    </VerticalStackLayout>
+                                    
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding LeaveType, StringFormat='Type: {0}'}" TextColor="#F59E0B" FontAttributes="Bold" FontSize="12" />
+                                        <Label Text="{Binding Reason}" TextColor="#E2E8F0" FontSize="12" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+
+                                    <!-- Action Buttons -->
+                                    <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                                        <Button Text="Approve"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminDashboardViewModel}}, Path=ApproveLeaveCommand}"
+                                                CommandParameter="{Binding .}"
+                                                Background="#10B981" TextColor="White" FontSize="11" HeightRequest="30" WidthRequest="70" CornerRadius="4" />
+                                        <Button Text="Reject"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminDashboardViewModel}}, Path=RejectLeaveCommand}"
+                                                CommandParameter="{Binding .}"
+                                                Background="#EF4444" TextColor="White" FontSize="11" HeightRequest="30" WidthRequest="70" CornerRadius="4" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Today's Checked-in Logs Header -->
+                <Label Text="Today's Checked-in Employees" TextColor="White" FontSize="16" FontAttributes="Bold" Margin="0,10,0,0" />
+
+                <!-- Today's Logs List -->
+                <CollectionView ItemsSource="{Binding RecentAttendances}">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="20" HorizontalOptions="Center">
+                            <Label Text="No check-ins logged today." TextColor="#64748B" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="shared:AttendanceDto">
+                            <Border Margin="0,0,0,8" Padding="12" Background="#1E293B" Stroke="#334155" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                                <Grid ColumnDefinitions="*, *, *, Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding EmployeeName}" TextColor="White" FontAttributes="Bold" FontSize="13" />
+                                        <Label Text="{Binding Department, StringFormat='Dept: {0}'}" TextColor="#94A3B8" FontSize="11" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding CheckInTime, StringFormat='In: {0:hh:mm tt}'}" TextColor="#E2E8F0" FontSize="12" />
+                                        <Label Text="{Binding CheckOutTime, StringFormat='Out: {0:hh:mm tt}'}" TextColor="#E2E8F0" FontSize="12" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="2" Spacing="2" VerticalOptions="Center" HorizontalOptions="Center">
+                                        <Label Text="Hours" TextColor="#64748B" FontSize="10" />
+                                        <Label Text="{Binding WorkingHours, StringFormat='{0:0.00} hrs'}" TextColor="White" FontSize="12" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+
+                                    <Border Grid.Column="3" WidthRequest="90" HeightRequest="26" Background="#0F172A" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Center">
+                                        <Label Text="{Binding AttendanceStatus}" TextColor="#3B82F6" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" Color="#3B82F6" HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

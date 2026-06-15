@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AttendPro.Client.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AttendPro.Client.ViewModels"
+    x:DataType="vm:LoginViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#0F172A">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout
+            Spacing="30"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            WidthRequest="400"
+            Padding="20">
+
+            <!-- Logo / Brand Header -->
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Border
+                    Background="#3B82F6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 24"
+                    WidthRequest="80"
+                    HeightRequest="80"
+                    HorizontalOptions="Center">
+                    <Label
+                        Text="AP"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="36"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Border>
+                <Label
+                    Text="AttendPro"
+                    TextColor="White"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+                <Label
+                    Text="Employee Attendance Management System"
+                    TextColor="#94A3B8"
+                    FontSize="14"
+                    HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Login Card (Glassmorphic Border) -->
+            <Border
+                Padding="25"
+                Stroke="#334155"
+                StrokeThickness="1.5"
+                Background="#1E293B"
+                StrokeShape="RoundRectangle 16">
+                
+                <VerticalStackLayout Spacing="20">
+                    <Label
+                        Text="Sign In"
+                        TextColor="White"
+                        FontSize="20"
+                        FontAttributes="Bold" />
+
+                    <!-- Email Input -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Email Address" TextColor="#94A3B8" FontSize="12" />
+                        <Entry
+                            Text="{Binding Email}"
+                            Placeholder="Enter email"
+                            PlaceholderColor="#475569"
+                            TextColor="White"
+                            BackgroundColor="#0F172A"
+                            Keyboard="Email" />
+                    </VerticalStackLayout>
+
+                    <!-- Password Input -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Password" TextColor="#94A3B8" FontSize="12" />
+                        <Entry
+                            Text="{Binding Password}"
+                            Placeholder="Enter password"
+                            PlaceholderColor="#475569"
+                            TextColor="White"
+                            BackgroundColor="#0F172A"
+                            IsPassword="True" />
+                    </VerticalStackLayout>
+
+                    <!-- Login Button with Gradient effect -->
+                    <Button
+                        Text="Login"
+                        Command="{Binding LoginCommand}"
+                        TextColor="White"
+                        Background="#3B82F6"
+                        FontAttributes="Bold"
+                        HeightRequest="48"
+                        CornerRadius="8"
+                        Margin="0,10,0,0" />
+
+                    <!-- Navigation Link -->
+                    <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                        <Label Text="New employee?" TextColor="#94A3B8" FontSize="13" />
+                        <Label
+                            Text="Register here"
+                            TextColor="#3B82F6"
+                            FontAttributes="Bold"
+                            FontSize="13">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding NavigateToRegisterCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Quick Demo Login Shortcuts -->
+            <Border
+                Padding="15"
+                Stroke="#334155"
+                StrokeThickness="1"
+                Background="#1E293B"
+                StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Quick Developer Shortcuts"
+                        TextColor="#94A3B8"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button
+                            Grid.Column="0"
+                            Text="As Employee"
+                            Command="{Binding ShortcutEmployeeCommand}"
+                            Background="#475569"
+                            TextColor="White"
+                            FontSize="12"
+                            HeightRequest="36"
+                            CornerRadius="6" />
+                        <Button
+                            Grid.Column="1"
+                            Text="As HR Admin"
+                            Command="{Binding ShortcutAdminCommand}"
+                            Background="#10B981"
+                            TextColor="White"
+                            FontSize="12"
+                            HeightRequest="36"
+                            CornerRadius="6" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                Color="#3B82F6"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

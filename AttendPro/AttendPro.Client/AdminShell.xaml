@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="AttendPro.Client.AdminShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:AttendPro.Client.Views"
+    Title="AttendPro - Admin Portal"
+    FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="#0F172A"
+    Shell.TabBarForegroundColor="#10B981"
+    Shell.TabBarUnselectedColor="#94A3B8">
+
+    <TabBar>
+        <Tab Title="Dashboard">
+            <ShellContent ContentTemplate="{DataTemplate views:AdminDashboardPage}" />
+        </Tab>
+        <Tab Title="Users">
+            <ShellContent ContentTemplate="{DataTemplate views:UserManagementPage}" />
+        </Tab>
+        <Tab Title="Attendance">
+            <ShellContent ContentTemplate="{DataTemplate views:AttendanceMonitorPage}" />
+        </Tab>
+        <Tab Title="Reports">
+            <ShellContent ContentTemplate="{DataTemplate views:ReportsPage}" />
+        </Tab>
+        <Tab Title="Profile">
+            <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

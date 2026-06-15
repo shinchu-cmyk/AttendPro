@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AttendPro.Client.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AttendPro.Client.ViewModels"
+    x:DataType="vm:ProfileViewModel"
+    Title="My Profile"
+    BackgroundColor="#0F172A">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="25" HorizontalOptions="Center" WidthRequest="450" Padding="20">
+
+            <!-- Profile Picture Header -->
+            <Border Background="#1E293B" Stroke="#334155" StrokeThickness="1.5" StrokeShape="RoundRectangle 16" Padding="20">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Border
+                        Stroke="#3B82F6"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 60"
+                        WidthRequest="120"
+                        HeightRequest="120"
+                        HorizontalOptions="Center"
+                        BackgroundColor="#0F172A">
+                        <!-- Binding to ProfileImageSource -->
+                        <Image
+                            Source="{Binding ProfileImageSource}"
+                            Aspect="AspectFill"
+                            WidthRequest="114"
+                            HeightRequest="114" />
+                    </Border>
+                    
+                    <Button
+                        Text="Change Photo"
+                        Command="{Binding SelectProfilePictureCommand}"
+                        Background="Transparent"
+                        TextColor="#3B82F6"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        HeightRequest="32" />
+
+                    <Label Text="{Binding Name}" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Text="{Binding EmployeeId, StringFormat='ID: {0}'}" TextColor="#94A3B8" FontSize="13" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Edit Details Card -->
+            <Border Background="#1E293B" Stroke="#334155" StrokeThickness="1.5" StrokeShape="RoundRectangle 16" Padding="25">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Personal Information" TextColor="White" FontSize="16" FontAttributes="Bold" />
+
+                    <!-- Name -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Full Name" TextColor="#94A3B8" FontSize="12" />
+                        <Entry Text="{Binding Name}" TextColor="White" BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <!-- Email -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Email Address" TextColor="#94A3B8" FontSize="12" />
+                        <Entry Text="{Binding Email}" TextColor="White" BackgroundColor="#0F172A" Keyboard="Email" />
+                    </VerticalStackLayout>
+
+                    <!-- Phone -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Phone Number" TextColor="#94A3B8" FontSize="12" />
+                        <Entry Text="{Binding Phone}" TextColor="White" BackgroundColor="#0F172A" Keyboard="Telephone" />
+                    </VerticalStackLayout>
+
+                    <!-- Address -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Address" TextColor="#94A3B8" FontSize="12" />
+                        <Entry Text="{Binding Address}" TextColor="White" BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <!-- Save Profile Button -->
+                    <Button
+                        Text="Save Details"
+                        Command="{Binding UpdateProfileCommand}"
+                        TextColor="White"
+                        Background="#10B981"
+                        FontAttributes="Bold"
+                        HeightRequest="44"
+                        CornerRadius="8"
+                        Margin="0,5,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Password Card -->
+            <Border Background="#1E293B" Stroke="#334155" StrokeThickness="1.5" StrokeShape="RoundRectangle 16" Padding="25">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Change Password" TextColor="White" FontSize="16" FontAttributes="Bold" />
+
+                    <!-- Old Password -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Current Password" TextColor="#94A3B8" FontSize="12" />
+                        <Entry Text="{Binding OldPassword}" IsPassword="True" TextColor="White" BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <!-- New Password -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="New Password" TextColor="#94A3B8" FontSize="12" />
+                        <Entry Text="{Binding NewPassword}" IsPassword="True" TextColor="White" BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <!-- Change Password Button -->
+                    <Button
+                        Text="Update Password"
+                        Command="{Binding ChangePasswordCommand}"
+                        TextColor="White"
+                        Background="#3B82F6"
+                        FontAttributes="Bold"
+                        HeightRequest="44"
+                        CornerRadius="8"
+                        Margin="0,5,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}" Color="#3B82F6" HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

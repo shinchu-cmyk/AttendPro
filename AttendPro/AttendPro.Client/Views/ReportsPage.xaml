@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AttendPro.Client.Views.ReportsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AttendPro.Client.ViewModels"
+    x:DataType="vm:ReportsViewModel"
+    Title="Reports Export"
+    BackgroundColor="#0F172A">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="25" HorizontalOptions="Center" WidthRequest="450" Padding="20">
+            
+            <!-- Information Banner -->
+            <Border Background="#1E293B" Stroke="#334155" StrokeThickness="1.5" StrokeShape="RoundRectangle 12" Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="AttendPro Report Exporter" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Filter and export employee attendance data directly to your local computer. Reports will be saved directly to your Downloads folder." TextColor="#94A3B8" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Filters Section -->
+            <Border Background="#1E293B" Stroke="#334155" StrokeThickness="1.5" StrokeShape="RoundRectangle 16" Padding="25">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Export Configuration Filters" TextColor="White" FontSize="16" FontAttributes="Bold" />
+
+                    <!-- Employee Name filter -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Employee Name (Optional)" TextColor="#94A3B8" FontSize="12" />
+                        <Entry Text="{Binding FilterName}" Placeholder="e.g. John Doe" PlaceholderColor="#475569" TextColor="White" BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <!-- Department filter -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Department (Optional)" TextColor="#94A3B8" FontSize="12" />
+                        <Entry Text="{Binding FilterDepartment}" Placeholder="e.g. IT, HR" PlaceholderColor="#475569" TextColor="White" BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                        <!-- Date Start -->
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Start Date" TextColor="#94A3B8" FontSize="12" />
+                            <DatePicker Date="{Binding FilterStartDate}" TextColor="White" BackgroundColor="#0F172A" />
+                        </VerticalStackLayout>
+
+                        <!-- Date End -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="End Date" TextColor="#94A3B8" FontSize="12" />
+                            <DatePicker Date="{Binding FilterEndDate}" TextColor="White" BackgroundColor="#0F172A" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Status Filter -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Attendance Status Filter" TextColor="#94A3B8" FontSize="12" />
+                        <Picker SelectedItem="{Binding SelectedStatus}" ItemsSource="{Binding StatusOptions}" TextColor="White" BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <Button
+                        Text="Reset Configuration"
+                        Command="{Binding ClearFiltersCommand}"
+                        Background="Transparent"
+                        TextColor="#94A3B8"
+                        FontSize="13"
+                        HeightRequest="36"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Export Buttons -->
+            <Border Background="#1E293B" Stroke="#334155" StrokeThickness="1.5" StrokeShape="RoundRectangle 16" Padding="25">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Generate &amp; Download" TextColor="White" FontSize="16" FontAttributes="Bold" />
+
+                    <!-- Excel Download -->
+                    <Button
+                        Text="Export to Microsoft Excel (.xlsx)"
+                        Command="{Binding DownloadExcelCommand}"
+                        TextColor="White"
+                        Background="#10B981"
+                        FontAttributes="Bold"
+                        HeightRequest="48"
+                        CornerRadius="8" />
+
+                    <!-- PDF Download -->
+                    <Button
+                        Text="Export to Adobe PDF Document (.pdf)"
+                        Command="{Binding DownloadPdfCommand}"
+                        TextColor="White"
+                        Background="#EF4444"
+                        FontAttributes="Bold"
+                        HeightRequest="48"
+                        CornerRadius="8" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}" Color="#3B82F6" HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
